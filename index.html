@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecycleHub - منصة إعادة التدوير الذكية</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <i class="fas fa-language"></i>
+        <select id="languageSelector">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <!-- Auth Container -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <h1>RecycleHub</h1>
+                <p id="authSubtitle">منصة إعادة التدوير الذكية</p>
+            </div>
+            
+            <div id="errorMsg" class="error-msg" style="display: none;"></div>
+
+            <form id="authForm">
+                <div class="form-group" id="firstNameGroup" style="display: none;">
+                    <label>
+                        <i class="fas fa-user"></i>
+                        <span data-translate="firstName">الاسم الأول</span>
+                    </label>
+                    <input type="text" id="firstNameInput" data-translate-placeholder="firstName">
+                </div>
+
+                <div class="form-group" id="lastNameGroup" style="display: none;">
+                    <label>
+                        <i class="fas fa-user"></i>
+                        <span data-translate="lastName">الاسم الأخير</span>
+                    </label>
+                    <input type="text" id="lastNameInput" data-translate-placeholder="lastName">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-envelope"></i>
+                        <span data-translate="email">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" id="emailInput" data-translate-placeholder="email" required>
+                </div>
+
+                <div class="form-group" id="phoneGroup" style="display: none;">
+                    <label>
+                        <i class="fas fa-phone"></i>
+                        <span data-translate="phone">رقم الهاتف</span>
+                    </label>
+                    <input type="tel" id="phoneInput" data-translate-placeholder="phone">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-lock"></i>
+                        <span data-translate="password">كلمة المرور</span>
+                    </label>
+                    <input type="password" id="passwordInput" data-translate-placeholder="password" required>
+                </div>
+
+                <div class="form-group" id="accountTypeGroup" style="display: none;">
+                    <label>
+                        <i class="fas fa-users"></i>
+                        <span data-translate="accountType">نوع الحساب</span>
+                    </label>
+                    <select id="accountTypeInput">
+                        <option value="user" data-translate="user">مستخدم</option>
+                        <option value="center" data-translate="recycleCenter">مركز إعادة تدوير</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="authBtnText" data-translate="loginBtn">تسجيل الدخول</span>
+                </button>
+            </form>
+
+            <div class="toggle-auth">
+                <span id="toggleText" data-translate="noAccount">ليس لديك حساب؟</span>
+                <a id="toggleLink" data-translate="registerBtn">إنشاء حساب جديد</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="container">
+            <!-- Navbar -->
+            <div class="navbar">
+                <div class="navbar-brand">
+                    <div class="logo">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h2 data-translate="appName">RecycleHub</h2>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="userName"></span>
+                    <div class="points-badge" id="pointsBadge" style="display: none;">
+                        <i class="fas fa-star"></i>
+                        <span id="userPoints">0</span>
+                        <span data-translate="points">نقطة</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span data-translate="logout">تسجيل خروج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Tabs -->
+            <div class="tabs" id="userTabs" style="display: none;">
+                <button class="tab active" data-tab="recycle">
+                    <i class="fas fa-recycle"></i>
+                    <span data-translate="recycleTab">إعادة التدوير</span>
+                </button>
+                <button class="tab" data-tab="bookings">
+                    <i class="fas fa-calendar-check"></i>
+                    <span data-translate="bookingsTab">الحجوزات</span>
+                </button>
+                <button class="tab" data-tab="stats">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-translate="statsTab">الإحصائيات</span>
+                </button>
+            </div>
+
+            <!-- Center Tabs -->
+            <div class="tabs" id="centerTabs" style="display: none;">
+                <button class="tab active" data-tab="requests">
+                    <i class="fas fa-inbox"></i>
+                    <span data-translate="requestsTab">الطلبات</span>
+                </button>
+                <button class="tab" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    الإعدادات
+                </button>
+            </div>
+
+            <!-- Recycle Section (User) -->
+            <div class="content-section active" id="recycleSection">
+                <div class="card">
+                    <h3>
+                        <i class="fas fa-camera"></i>
+                        <span data-translate="uploadPhoto">التقط صورة المواد</span>
+                    </h3>
+                    
+                    <div class="upload-section" id="uploadSection" onclick="document.getElementById('photoInput').click()">
+                        <i class="fas fa-camera"></i>
+                        <p data-translate="uploadPhoto">انقر لالتقاط صورة المواد</p>
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" capture="environment" style="display: none;">
+                    
+                    <img id="photoPreview" class="photo-preview" alt="Preview">
+                    
+                    <div class="analysis-box" id="analysisBox">
+                        <div class="analysis-item">
+                            <label data-translate="materialDetected">نوع المادة:</label>
+                            <span id="materialType">-</span>
+                        </div>
+                        <div class="analysis-item">
+                            <label data-translate="estimatedWeight">الوزن التقديري:</label>
+                            <span id="estimatedWeight">-</span>
+                        </div>
+                        <div class="analysis-item">
+                            <label data-translate="estimatedPoints">النقاط المتوقعة:</label>
+                            <span id="estimatedPoints">-</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="weightInputGroup" style="display: none; margin-top: 25px;">
+                        <label>
+                            <i class="fas fa-weight"></i>
+                            <span data-translate="enterWeight">أدخل الوزن بالكيلو</span>
+                        </label>
+                        <input type="number" id="weightInput" step="0.1" min="0.1">
+                    </div>
+
+                    <button class="btn btn-primary" id="findCentersBtn" style="display: none; margin-top: 20px;">
+                        <i class="fas fa-search"></i>
+                        <span data-translate="findCenters">ابحث عن المراكز</span>
+                    </button>
+                </div>
+
+                <div class="card" id="centersCard" style="display: none;">
+                    <h3>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="nearestCenters">أقرب المراكز</span>
+                    </h3>
+                    <div class="centers-grid" id="centersGrid"></div>
+                </div>
+            </div>
+
+            <!-- Bookings Section (User) -->
+            <div class="content-section" id="bookingsSection">
+                <div class="card">
+                    <h3>
+                        <i class="fas fa-calendar-check"></i>
+                        <span data-translate="bookingsTab">حجوزاتي</span>
+                    </h3>
+                    <div id="bookingsList"></div>
+                </div>
+            </div>
+
+            <!-- Stats Section (User) -->
+            <div class="content-section" id="statsSection">
+                <div class="stats-grid" id="statsGrid"></div>
+            </div>
+
+            <!-- Requests Section (Center) -->
+            <div class="content-section active" id="requestsSection">
+                <div class="card">
+                    <h3>
+                        <i class="fas fa-inbox"></i>
+                        <span data-translate="newRequests">الطلبات الجديدة</span>
+                    </h3>
+                    <div id="requestsList"></div>
+                </div>
+            </div>
+
+            <!-- Settings Section (Center) -->
+            <div class="content-section" id="settingsSection">
+                <div class="card">
+                    <h3>
+                        <i class="fas fa-cog"></i>
+                        إعدادات المركز
+                    </h3>
+                    <p>قريباً...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h3 data-translate="bookingTitle">حجز موعد</h3>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label data-translate="materialType">نوع المادة</label>
+                    <input type="text" id="bookingMaterial" readonly>
+                </div>
+                <div class="form-group">
+                    <label data-translate="preferredTime">الوقت المفضل</label>
+                    <input type="datetime-local" id="bookingTime" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="deliveryAddress">عنوان التوصيل (اختياري)</label>
+                    <input type="text" id="bookingAddress">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i>
+                    <span data-translate="confirmBooking">تأكيد الحجز</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="ar.js"></script>
+    <script src="en.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
